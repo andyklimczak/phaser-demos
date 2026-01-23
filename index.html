@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phaser Demos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="kicker">PhaserJS learning lab</p>
+          <h1>Small tech demos, one feature at a time.</h1>
+          <p class="lede">
+            This workspace keeps each experiment focused and reusable. Add shared
+            assets once, then build a growing library of Phaser mechanics.
+          </p>
+        </div>
+        <div class="hero__card">
+          <h2>Quick start</h2>
+          <ol>
+            <li>Install dependencies once.</li>
+            <li>Run the Vite dev server.</li>
+            <li>Open <span class="code">http://localhost:5173</span>.</li>
+            <li>Add a demo and update the registry.</li>
+          </ol>
+          <div class="hero__commands">
+            <code>npm install</code>
+            <code>npm run dev</code>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section__head">
+          <h2>Demos</h2>
+          <p>Every entry links to a self contained demo page.</p>
+        </div>
+        <div id="demos" class="demo-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2>Project layout</h2>
+          <p>Keep assets and demos organized for reuse.</p>
+        </div>
+        <div class="layout-grid">
+          <div class="layout-card">
+            <h3>/assets</h3>
+            <p>Shared sprites, audio, tilesets, and fonts.</p>
+          </div>
+          <div class="layout-card">
+            <h3>/demos</h3>
+            <p>Each demo lives in its own folder with an index.html.</p>
+          </div>
+          <div class="layout-card">
+            <h3>/demos/registry.json</h3>
+            <p>Single source of truth for what shows up here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section__head">
+          <h2>Next up</h2>
+          <p>Add your first tech demo when you are ready.</p>
+        </div>
+        <div class="note">
+          Update <span class="code">demos/registry.json</span> whenever you add
+          a new demo folder. This page will auto populate the list.
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
