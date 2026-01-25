@@ -1,3 +1,11 @@
 {
-  "demos": []
+  "demos": [
+    {
+      "id": "simple-platformer",
+      "title": "Simple Platformer",
+      "description": "One-screen platformer using Kenney character sprites.",
+      "path": "demos/simple-platformer/index.html",
+      "tags": ["platformer", "movement", "basics"]
+    }
+  ]
 }
