@@ -6,6 +6,8 @@ const TILE_SIZE = 18;
 const SCALE = 2;
 const TILE = TILE_SIZE * SCALE;
 const JUMP_BUFFER_MS = 140;
+const GRAVITY_Y = 1200;
+const JUMP_VELOCITY = -450;
 
 let cursors;
 let player;
@@ -21,7 +23,7 @@ const config = {
   physics: {
     default: "arcade",
     arcade: {
-      gravity: { y: 900 },
+      gravity: { y: GRAVITY_Y },
       debug: false
     }
   },
@@ -99,7 +101,7 @@ function update() {
   }
 
   if (onGround && this.time.now - lastJumpPressed <= JUMP_BUFFER_MS) {
-    player.setVelocityY(-420);
+    player.setVelocityY(JUMP_VELOCITY);
     lastJumpPressed = -Infinity;
   }
 }

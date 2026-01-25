@@ -6,6 +6,20 @@
       "description": "One-screen platformer using Kenney character sprites.",
       "path": "demos/simple-platformer/index.html",
       "tags": ["platformer", "movement", "basics"]
+    },
+    {
+      "id": "double-jump-platformer",
+      "title": "Double Jump Platformer",
+      "description": "Two-jump variation with buffered input.",
+      "path": "demos/double-jump-platformer/index.html",
+      "tags": ["platformer", "movement", "double-jump"]
+    },
+    {
+      "id": "dash-jump-platformer",
+      "title": "Dash Jump Platformer",
+      "description": "Single jump plus a short air dash.",
+      "path": "demos/dash-jump-platformer/index.html",
+      "tags": ["platformer", "movement", "dash"]
     }
   ]
 }
