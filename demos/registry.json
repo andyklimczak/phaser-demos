@@ -20,6 +20,13 @@
       "description": "Single jump plus a short air dash.",
       "path": "demos/dash-jump-platformer/index.html",
       "tags": ["platformer", "movement", "dash"]
+    },
+    {
+      "id": "sprint-jump-platformer",
+      "title": "Sprint Jump Platformer",
+      "description": "Hold Z to sprint and jump higher when sprinting.",
+      "path": "demos/sprint-jump-platformer/index.html",
+      "tags": ["platformer", "movement", "sprint"]
     }
   ]
 }

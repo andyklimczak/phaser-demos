@@ -9,6 +9,11 @@ const JUMP_BUFFER_MS = 140;
 const MAX_JUMPS = 2;
 const GRAVITY_Y = 1200;
 const JUMP_VELOCITY = -450;
+const MOVE_SPEED = 200;
+const GROUND_ACCEL = 2400;
+const AIR_ACCEL = 600;
+const PLAYER_TEXTURE_SIZE = 128;
+const PLAYER_SCALE = (TILE * 1.4) / PLAYER_TEXTURE_SIZE;
 
 let cursors;
 let player;
@@ -16,6 +21,7 @@ let platforms;
 let lastJumpPressed = -Infinity;
 let jumpsRemaining = MAX_JUMPS;
 let wasOnGround = false;
+let facingDir = 1;
 
 const config = {
   type: Phaser.AUTO,
@@ -41,8 +47,20 @@ new Phaser.Game(config);
 
 function preload() {
   this.load.image(
-    "player",
-    "/assets/kenney_pixel-platformer/Tiles/Characters/tile_0000.png"
+    "player-idle",
+    "/assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_idle.png"
+  );
+  this.load.image(
+    "player-walk-0",
+    "/assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_walk_a.png"
+  );
+  this.load.image(
+    "player-walk-1",
+    "/assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_walk_b.png"
+  );
+  this.load.image(
+    "player-jump",
+    "/assets/kenney_new-platformer-pack-1.1/Sprites/Characters/Default/character_green_jump.png"
   );
   this.load.image(
     "ground",
@@ -60,13 +78,20 @@ function create() {
   createPlatformRow(platforms, TILE * 10, HEIGHT - TILE * 6, 4);
   createPlatformRow(platforms, TILE * 6, HEIGHT - TILE * 2.5, 3);
 
-  player = this.physics.add.sprite(TILE * 2, HEIGHT - TILE * 6, "player");
-  player.setScale(SCALE);
+  player = this.physics.add.sprite(TILE * 2, HEIGHT - TILE * 6, "player-idle");
+  player.setScale(PLAYER_SCALE);
   player.setCollideWorldBounds(true);
 
   this.physics.add.collider(player, platforms);
 
   cursors = this.input.keyboard.createCursorKeys();
+
+  this.anims.create({
+    key: "walk",
+    frames: [{ key: "player-walk-0" }, { key: "player-walk-1" }],
+    frameRate: 6,
+    repeat: -1
+  });
 
   this.add
     .text(16, 16, "Arrow keys to move. Space or Up to double jump.", {
@@ -80,7 +105,7 @@ function create() {
     .setDepth(10);
 }
 
-function update() {
+function update(_time, delta) {
   if (!player || !cursors) {
     return;
   }
@@ -91,13 +116,16 @@ function update() {
   }
   wasOnGround = onGround;
 
-  if (cursors.left.isDown) {
-    player.setVelocityX(-200);
-  } else if (cursors.right.isDown) {
-    player.setVelocityX(200);
-  } else {
-    player.setVelocityX(0);
-  }
+  const targetX = cursors.left.isDown
+    ? -MOVE_SPEED
+    : cursors.right.isDown
+      ? MOVE_SPEED
+      : 0;
+  const accel = onGround ? GROUND_ACCEL : AIR_ACCEL;
+  const maxDelta = accel * ((delta || 0) / 1000);
+  const nextVx = moveTowards(player.body.velocity.x, targetX, maxDelta);
+
+  player.setVelocityX(nextVx);
 
   const jumpPressed =
     Phaser.Input.Keyboard.JustDown(cursors.up) ||
@@ -113,6 +141,23 @@ function update() {
     lastJumpPressed = -Infinity;
     jumpsRemaining -= 1;
   }
+
+  if (player.body.velocity.x > 5) {
+    facingDir = 1;
+  } else if (player.body.velocity.x < -5) {
+    facingDir = -1;
+  }
+  player.setFlipX(facingDir === -1);
+
+  if (!onGround) {
+    player.anims.stop();
+    player.setTexture("player-jump");
+  } else if (Math.abs(player.body.velocity.x) > 5) {
+    player.anims.play("walk", true);
+  } else {
+    player.anims.stop();
+    player.setTexture("player-idle");
+  }
 }
 
 function createPlatformRow(group, startX, y, tiles) {
@@ -123,4 +168,11 @@ function createPlatformRow(group, startX, y, tiles) {
       .setScale(SCALE)
       .refreshBody();
   }
+}
+
+function moveTowards(current, target, maxDelta) {
+  if (Math.abs(target - current) <= maxDelta) {
+    return target;
+  }
+  return current + Math.sign(target - current) * maxDelta;
 }
