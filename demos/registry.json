@@ -27,6 +27,20 @@
       "description": "Hold Z to sprint and jump higher when sprinting.",
       "path": "demos/sprint-jump-platformer/index.html",
       "tags": ["platformer", "movement", "sprint"]
+    },
+    {
+      "id": "topdown-grid",
+      "title": "Topdown Grid (Keyboard)",
+      "description": "Arrow-key grid movement with Sokoban assets.",
+      "path": "demos/topdown-grid/index.html",
+      "tags": ["topdown", "grid", "movement"]
+    },
+    {
+      "id": "topdown-grid-rts",
+      "title": "Topdown Grid (RTS)",
+      "description": "Right-click pathfinding movement on a tile grid.",
+      "path": "demos/topdown-grid-rts/index.html",
+      "tags": ["topdown", "grid", "movement", "rts"]
     }
   ]
 }
